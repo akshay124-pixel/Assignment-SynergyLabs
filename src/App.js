@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import UserDetail from "./pages/UserDetail";
+import CreateUser from "./pages/CreateUser";
+import EditUser from "./pages/EditUser";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <BrowserRouter>
+      <header className="app-header" style={{display:"flex",justifyContent:"center",alignItems:"center"}}>
+        <nav>
+          <Link to="/">User Manager</Link>
+          <Link to="/create">Create User</Link>
+        </nav>
       </header>
-    </div>
+      
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/user/:id" element={<UserDetail />} />
+          <Route path="/create" element={<CreateUser />} />
+          <Route path="/edit/:id" element={<EditUser />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   );
 }
 
